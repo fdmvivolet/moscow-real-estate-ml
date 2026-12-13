@@ -1,0 +1,150 @@
+{
+  "raw_rows": 8997,
+  "clean_rows": 8006,
+  "districts": [
+    "ВАО",
+    "ЗАО",
+    "ЗелАО",
+    "НАО",
+    "САО",
+    "СВАО",
+    "СЗАО",
+    "ТАО (Троицкий)",
+    "ЦАО",
+    "ЮАО",
+    "ЮВАО",
+    "ЮЗАО"
+  ],
+  "summary": {
+    "best_reg_name": "Polynomial (deg=2) + Ridge",
+    "reg_metrics": [
+      {
+        "Model": "LinearRegression (StandardScaler)",
+        "Test_MAE_M": 18.65,
+        "Test_RMSE_M": 51.38,
+        "Test_R2_log": 0.8612,
+        "Test_R2_rub": 0.2801
+      },
+      {
+        "Model": "LinearRegression (RobustScaler)",
+        "Test_MAE_M": 18.65,
+        "Test_RMSE_M": 51.38,
+        "Test_R2_log": 0.8612,
+        "Test_R2_rub": 0.2801
+      },
+      {
+        "Model": "Polynomial (deg=2) + Ridge",
+        "Test_MAE_M": 13.11,
+        "Test_RMSE_M": 27.26,
+        "Test_R2_log": 0.9064,
+        "Test_R2_rub": 0.7974
+      },
+      {
+        "Model": "Ridge (GridSearchCV)",
+        "Test_MAE_M": 18.64,
+        "Test_RMSE_M": 51.31,
+        "Test_R2_log": 0.8612,
+        "Test_R2_rub": 0.282
+      },
+      {
+        "Model": "Lasso (GridSearchCV)",
+        "Test_MAE_M": 18.66,
+        "Test_RMSE_M": 51.38,
+        "Test_R2_log": 0.8611,
+        "Test_R2_rub": 0.28
+      },
+      {
+        "Model": "ElasticNet (GridSearchCV)",
+        "Test_MAE_M": 18.65,
+        "Test_RMSE_M": 51.35,
+        "Test_R2_log": 0.8612,
+        "Test_R2_rub": 0.2811
+      }
+    ],
+    "clf_metrics": {
+      "best_C": 1.0,
+      "deal_share_pct": 33.84,
+      "accuracy": 0.7478,
+      "precision": 0.6055,
+      "recall": 0.7306,
+      "f1": 0.6622,
+      "roc_auc": 0.8278,
+      "pr_auc": 0.7566,
+      "confusion_matrix": [
+        [
+          802,
+          258
+        ],
+        [
+          146,
+          396
+        ]
+      ]
+    }
+  },
+  "demo_eval": {
+    "target_year": 2026,
+    "fair_price_base_M": 20.08,
+    "fair_price_adj_M": 25.57,
+    "price_per_sqm_k": 440.9,
+    "verdict": "ВЫГОДНОЕ ПРЕДЛОЖЕНИЕ (-23.8% ниже рынка)",
+    "analogs": [
+      {
+        "district": "СЗАО",
+        "nearest_subway": "Зорге",
+        "total_area": 76.0,
+        "floor_number": 10,
+        "house_build_date": 2018,
+        "price": 22000000,
+        "price_adj_M": 28.02,
+        "distance": 0.384
+      },
+      {
+        "district": "СЗАО",
+        "nearest_subway": "Зорге",
+        "total_area": 75.0,
+        "floor_number": 5,
+        "house_build_date": 2018,
+        "price": 21500000,
+        "price_adj_M": 27.38,
+        "distance": 0.515
+      },
+      {
+        "district": "СЗАО",
+        "nearest_subway": "Народное ополчение",
+        "total_area": 67.9,
+        "floor_number": 8,
+        "house_build_date": 2018,
+        "price": 24000000,
+        "price_adj_M": 30.56,
+        "distance": 0.647
+      },
+      {
+        "district": "СЗАО",
+        "nearest_subway": "Покровское-Стрешнево",
+        "total_area": 74.8,
+        "floor_number": 8,
+        "house_build_date": 2008,
+        "price": 31490000,
+        "price_adj_M": 40.1,
+        "distance": 0.681
+      },
+      {
+        "district": "СЗАО",
+        "nearest_subway": "Шелепиха",
+        "total_area": 58.0,
+        "floor_number": 3,
+        "house_build_date": 2020,
+        "price": 19600000,
+        "price_adj_M": 24.96,
+        "distance": 0.712
+      }
+    ]
+  },
+  "charts": [
+    "C:\\Users\\gleb2\\OneDrive\\Desktop\\kal\\moscow_real_estate_project\\charts\\01_market_dynamics_districts.png",
+    "C:\\Users\\gleb2\\OneDrive\\Desktop\\kal\\moscow_real_estate_project\\charts\\02_regression_diagnostics.png",
+    "C:\\Users\\gleb2\\OneDrive\\Desktop\\kal\\moscow_real_estate_project\\charts\\03_model_comparison.png",
+    "C:\\Users\\gleb2\\OneDrive\\Desktop\\kal\\moscow_real_estate_project\\charts\\04_good_deal_pr_curve.png"
+  ]
+}
