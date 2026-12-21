@@ -10,6 +10,8 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, RobustScaler, OneHotEncoder, PolynomialFeatures
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression, Ridge, Lasso, ElasticNet, LogisticRegression
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.neighbors import NearestNeighbors
 from sklearn.model_selection import train_test_split, KFold, StratifiedKFold, GridSearchCV
 from sklearn.metrics import (
@@ -65,12 +67,16 @@ class MarketIndexer:
         2024: 282.0,
         2025: 295.0,
         2026: 312.0,
+        2027: 330.0,
+        2028: 350.0,
+        2029: 370.0,
+        2030: 392.0,
     }
 
     @classmethod
     def multiplier(cls, target_year: int = 2026) -> float:
         base = cls.PRICE_PER_SQM_K_RUB[cls.BASE_YEAR]
-        target = cls.PRICE_PER_SQM_K_RUB.get(target_year, cls.PRICE_PER_SQM_K_RUB[2026])
+        target = cls.PRICE_PER_SQM_K_RUB.get(target_year, cls.PRICE_PER_SQM_K_RUB[2030])
         return target / base
 
     @classmethod
@@ -166,6 +172,15 @@ class MoscowRealEstateSystem:
                 {"model__alpha": [1e-4, 1e-3, 1e-2], "model__l1_ratio": [0.2, 0.5, 0.8]},
                 cv=cv, scoring="neg_root_mean_squared_error",
             ),
+            "DecisionTree (GridSearchCV)": GridSearchCV(
+                Pipeline([("prep", self._make_preprocessor(True)), ("model", DecisionTreeRegressor(random_state=self.random_state))]),
+                {"model__max_depth": [6, 10, 14, 18], "model__min_samples_leaf": [5, 10, 20]},
+                cv=cv, scoring="neg_root_mean_squared_error",
+            ),
+            "RandomForest (n=150)": Pipeline([
+                ("prep", self._make_preprocessor(True)),
+                ("model", RandomForestRegressor(n_estimators=150, max_depth=18, min_samples_leaf=4, random_state=self.random_state, n_jobs=-1)),
+            ]),
         }
 
         self.reg_metrics = []
